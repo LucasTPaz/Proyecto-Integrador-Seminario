@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predictor Electoral</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Predictor Electoral</h1>
+      <p>Estimación de triunfo del oficialismo u oposición según confianza y contexto económico.</p>
+      <div id="api-status" class="status checking">Verificando conexión con la API...</div>
+    </header>
+
+    <form id="predict-form" class="card" novalidate>
+      <div class="form-group">
+        <label for="pais">Contexto de país (autocompleta variables base)</label>
+        <select id="pais">
+          <option value="argentina">Argentina (ICG escala ~0.8 a 3.3)</option>
+          <option value="brasil">Brasil (ICG escala ~15 a 34)</option>
+          <option value="eeuu">EE. UU. (ICG escala ~4 a 39)</option>
+          <option value="francia">Francia (ICG escala ~20 a 36)</option>
+          <option value="suecia">Suecia (ICG escala ~25 a 34)</option>
+          <option value="japon">Japón (ICG escala ~-1 a 6)</option>
+        </select>
+      </div>
+
+      <div class="form-group highlight">
+        <label for="icg">Índice de Confianza en el Gobierno (ICG)</label>
+        <input type="number" step="0.01" id="icg" name="icg" value="2.10" required />
+        <small id="icg-hint">Valor principal a evaluar para la predicción.</small>
+      </div>
+
+      <details class="advanced-box">
+        <summary>Ajustar otras variables del modelo (ICC, Desempleo, IPC)</summary>
+        <div class="advanced-grid">
+          <div class="form-group">
+            <label for="icc">ICC (Confianza del Consumidor)</label>
+            <input type="number" step="0.1" id="icc" name="icc" value="46" required />
+          </div>
+          <div class="form-group">
+            <label for="tasa_desempleo">Tasa de desempleo (%)</label>
+            <input type="number" step="0.1" id="tasa_desempleo" name="tasa_desempleo" value="9" required />
+          </div>
+          <div class="form-group">
+            <label for="ipc">IPC (Inflación)</label>
+            <input type="number" step="0.1" id="ipc" name="ipc" value="110" required />
+          </div>
+        </div>
+      </details>
+
+      <button type="submit" id="btn-predecir">Predecir resultado</button>
+    </form>
+
+    <section id="resultado-box" class="card hidden"></section>
+    <section id="error-box" class="card error hidden"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
